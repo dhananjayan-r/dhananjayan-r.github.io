@@ -198,7 +198,7 @@ function fmtYMD({ years, months, days }) {
     const now = new Date();
 
     const careerStart = new Date(2019, 8, 16);   // Sutherland - Sep 16, 2019
-    const engStart     = new Date(2021, 0, 1);    // Genome internship - Jan 1, 2021 (post career-gap, start of technical career)
+    const engStart     = new Date(2021, 0, 27);   // Genome internship - Jan 27, 2021 (per internship offer letter; start of technical career)
 
     const spanEl  = document.getElementById('idx-total-span');
     const engEl   = document.getElementById('idx-eng-exp');
@@ -224,7 +224,7 @@ function fmtYMD({ years, months, days }) {
     // All roles, including the pre-technical Sutherland stint
     const allPeriods = [
         [new Date(2019, 8, 16),  new Date(2020, 0, 4)],   // Sutherland
-        [new Date(2021, 0, 1),   new Date(2021, 5, 1)],   // Genome intern
+        [new Date(2021, 0, 27),  new Date(2021, 5, 1)],   // Genome intern
         [new Date(2021, 5, 1),   new Date(2023, 0, 31)],  // Genome full-time
         [new Date(2023, 1, 1),   new Date(2025, 1, 21)],  // TNQ
         [new Date(2025, 2, 26),  new Date(2026, 8, 21)],  // EdgeVerve
@@ -259,9 +259,9 @@ function fmtYMD({ years, months, days }) {
         { type: 'job', company: 'Sutherland Global Services', role: 'Associate - CS Internet',
           start: new Date(2019, 8, 16), end: new Date(2020, 0, 4) },
         { type: 'gap', company: 'Career Gap', role: 'Job search / transition into software',
-          start: new Date(2020, 0, 4), end: new Date(2021, 0, 1) },
+          start: new Date(2020, 0, 4), end: new Date(2021, 0, 27) },
         { type: 'job', company: 'Genome International', role: 'Intern → Junior Software Programmer',
-          start: new Date(2021, 0, 1), end: new Date(2023, 0, 31) },
+          start: new Date(2021, 0, 27), end: new Date(2023, 0, 31) },
         { type: 'job', company: 'TNQ Technologies', role: 'Software Engineer',
           start: new Date(2023, 1, 1), end: new Date(2025, 1, 21) },
         { type: 'job', company: 'EdgeVerve · Infosys', role: 'Member of Technical Staff - Product Engineering',
