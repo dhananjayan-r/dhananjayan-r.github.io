@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dhananjayan R - Resume</title>
+<style>
+  @font-face { font-family: "SS3"; src: url("ss3.woff2") format("woff2"); font-weight: 200 900; font-style: normal; }
+  @font-face { font-family: "SS3"; src: url("ss3-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+  @page { size: A4; margin: 17mm 16mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, "dlig" 0; margin: 0; font-family: "SS3", "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.3; color: #111; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 22pt; font-weight: 700; margin: 0; letter-spacing: 0.2px; line-height: 1.15; }
+  .subtitle { font-size: 15pt; margin: 2pt 0 9pt; }
+  .contact { display: flex; flex-wrap: wrap; gap: 5pt 18pt; margin-bottom: 4pt; }
+  .contact span { display: inline-flex; align-items: center; gap: 6pt; }
+  .contact svg { width: 10pt; height: 10pt; fill: #111; flex: none; }
+  h2 { font-size: 11pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin: 13pt 0 6pt; break-after: avoid; padding-bottom: 2pt; border-bottom: 1.4pt solid #111; }
+  p { margin: 0; }
+  .entry { display: grid; grid-template-columns: 1fr 128pt; column-gap: 14pt; margin-bottom: 8pt; }
+  .entry > div:first-child > div:first-child { break-after: avoid; }
+  .entry .meta { text-align: right; }
+  .entry .title { font-weight: 700; }
+  .entry .org { font-style: italic; font-weight: 400; }
+  .ext { display: inline-block; width: 7pt; height: 7pt; margin-left: 3pt; vertical-align: 0; stroke: #666; fill: none; stroke-width: 1.4; }
+  ul { margin: 0; padding-left: 0; list-style: none; }
+  li { margin: 0; padding-left: 10pt; position: relative; break-inside: avoid; }
+  li::before { content: "•"; position: absolute; left: 1pt; }
+  b { font-weight: 700; }
+  .tech b { font-weight: 700; }
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 18pt; }
+  .skills div { margin-bottom: 9pt; break-inside: avoid; }
+  .skills h3, .proj h3 { font-size: 10pt; margin: 0; font-weight: 700; }
+  .courses { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 18pt; }
+  .courses ul { padding-left: 0; }
+  .proj { margin-bottom: 9pt; break-inside: avoid; }
+  .proj .tech { padding-left: 10pt; }
+  .page-break { break-before: page; }
+</style>
+</head>
+<body>
+
+<h1>DHANANJAYAN R</h1>
+<div class="subtitle">Staff Engineer · Python Backend</div>
+<div class="contact">
+  <span><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2z" fill="none"/><path d="M2 5l10 7 10-7v14H2z"/><path d="M2 4h20l-10 7z"/></svg><a href="mailto:dhananjayan.on@gmail.com">dhananjayan.on@gmail.com</a></span>
+  <span><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1z"/></svg><a href="tel:+916379087148">6379087148</a></span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>Chennai, India</span>
+</div>
+<div class="contact">
+  <span><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 10v7h2.5v-7zm1.25-4a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zM11 10v7h2.5v-3.6c0-1 .3-1.9 1.5-1.9s1.3 1 1.3 2V17H19v-4.2c0-2.4-1.1-3-2.6-3-1.4 0-2.2.7-2.6 1.4V10z" fill-rule="evenodd"/></svg><a href="https://linkedin.com/in/dhananjayan-r-1b91b1148/">linkedin.com/in/dhananjayan-r-1b91b1148/</a></span>
+  <span><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 00-3.3 20.47c.52.1.72-.23.72-.5v-1.8c-2.92.63-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.54-1.17-1.54-.95-.65.08-.64.08-.64 1.05.07 1.6 1.08 1.6 1.08.94 1.6 2.46 1.14 3.06.87.1-.68.37-1.14.66-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.4-2.08 1.08-2.82-.1-.27-.47-1.34.1-2.78 0 0 .88-.28 2.88 1.07a10 10 0 015.25 0c2-1.35 2.88-1.07 2.88-1.07.57 1.44.21 2.51.1 2.78.68.74 1.08 1.67 1.08 2.82 0 4.02-2.46 4.9-4.8 5.16.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0012 1.5z"/></svg><a href="https://github.com/dhananjayan-r">github.com/dhananjayan-r</a></span>
+</div>
+
+<h2>Summary</h2>
+<p>Backend Engineer / Product Engineer with strong experience building scalable REST APIs and high‑throughput processing systems using Python, Flask, and FastAPI. Currently Staff Engineer and Team Lead (Custom Application &amp; Voice AI) at Droidal, building agentic AI solutions for US healthcare revenue cycle. Proven track record optimizing Apache NiFi pipelines and developing custom Python ExecuteScript processors for XML/JSON/EDI transformations, scaling logistics workloads to ~2,600 TPM under constrained resources. Extensive hands‑on expertise in distributed architectures using RabbitMQ, Redis, PostgreSQL/MySQL, Docker, Nginx, AWS (S3/EC2), and Linux, along with server resource tuning and Grafana‑based observability. Strong in performance engineering (CPU, memory, disk IOPS, DB throttling), queue prioritization, and production troubleshooting, with consistent cross‑team collaboration and ownership. Experienced in operationalizing ML/NLP/NER outputs as APIs (implementation‑focused) to ensure reliability and scalability in real environments. Earlier experience includes JavaScript‑driven dashboards (AJAX, jQuery, vanilla JS, HTML/CSS/Bootstrap), web scraping (BeautifulSoup, Selenium), and data processing with Pandas and OpenCV.</p>
+<p><b>Experience:</b> 5+ years (Full‑time Backend/Product Engineering) + 4 months (Internship)</p>
+
+<h2>Experience</h2>
+
+<div class="entry">
+  <div>
+    <div><span class="title">Staff Engineer – Team Lead, Custom Application &amp; Voice AI,</span> <a class="org" href="https://droidal.ai/">Droidal Pvt Ltd<svg class="ext" viewBox="0 0 10 10"><path d="M4 1H1v8h8V6M6 1h3v3M9 1L4.5 5.5"/></svg></a></div>
+    <ul>
+      <li><b>Architecture lead</b> for AI‑enabled apps for US healthcare (workforce, payroll, revenue cycle, analytics, conversational AI); building <b>agentic AI</b> solutions for <b>revenue cycle</b>.</li>
+      <li>Leading <b>Voice AI</b> solution design; moving app AI features onto the company’s <b>agentic AI platform</b>.</li>
+      <li>Revamped attendance &amp; payroll portal: <b>real‑time payroll API</b> integration, time‑zone‑aware punches, <b>SSO</b>.</li>
+      <li>Designed payment‑posting workflows: <b>EDI 835</b> remittance processing, duplicate detection, PMS integration, consolidated posting.</li>
+      <li>Built an <b>AI chatbot</b> with Microsoft Teams scheduling (<b>Graph API</b>) and CRM lead capture, replacing a third‑party scheduling tool.</li>
+      <li>Set up <b>engineering governance</b>: design reviews, release sign‑off, incident RCAs, <b>SOC 2 / ISO</b> audit readiness.</li>
+      <li>Hardened security &amp; reliability: SSL tracking across all apps, <b>zero‑downtime CVE mitigation</b>, server monitoring and alerts.</li>
+      <li>Led a developer team through multiple <b>production releases</b>, with daily/weekly reporting to leadership.</li>
+    </ul>
+    <p class="tech"><b>Tech:</b> Python, Flask, LLM integration, Agentic AI, Microsoft Graph, SSO, ADP &amp; Zoho APIs, EDI 835, AWS, Docker, Nginx, Linux, CI/CD</p>
+  </div>
+  <div class="meta">23/09/2026 – Present<br>Chennai</div>
+</div>
+
+<div class="entry">
+  <div>
+    <div><span class="title">Member of Technical Staff – Product Engineering<br>(Python Backend / Performance),</span> <a class="org" href="https://www.edgeverve.com/">EdgeVerve (Infosys)<svg class="ext" viewBox="0 0 10 10"><path d="M4 1H1v8h8V6M6 1h3v3M9 1L4.5 5.5"/></svg></a></div>
+    <ul>
+      <li>Owned and Implemented performance optimization for <b>Apache NiFi pipelines</b> supporting <b>logistics EDI</b> workflows; improved stability and scaled throughput to <b>~2,600 TPM</b> under constrained infrastructure by Delivering architecture and scaling recommendations in Process.</li>
+      <li>Built and maintained <b>custom Python NiFi processors</b> to extend platform capabilities, enabling complex <b>XML ↔ JSON ↔ EDI</b> transformations and faster integration delivery.</li>
+      <li>Optimized pipeline performance using <b>native NiFi capabilities</b> (processor tuning, back‑pressure, concurrency, batching, scheduling, Queue Prioritization) and reduced overhead in <b>custom API calls</b>.</li>
+      <li>Strengthened reliability through <b>observability improvements</b>: upgraded/tuned <b>Grafana</b>, implemented monitoring dashboards, and automated event‑level and summary‑level metrics reporting.</li>
+      <li>Diagnosed production bottlenecks across <b>CPU usage, memory utilization, disk IOPS</b>, and <b>DB server throttling</b>.</li>
+      <li>Designed/implemented a <b>rule engine</b> for dynamic JSON manipulation based on business requirements, enabling configurable transformations without repeated code changes.</li>
+      <li>Led cross‑team debugging and support, translated business requirements into technical design, and accelerated delivery by enabling reusable Python components and automation.</li>
+    </ul>
+    <p class="tech"><b>Tech:</b> Python, Apache NiFi, ExecuteScript, XML/JSON/EDI, RabbitMQ/Redis, PostgreSQL, Linux, AWS, Exposure to Kubernetes &amp; Grafana.</p>
+  </div>
+  <div class="meta">26/03/2025 – 21/09/2026<br>Hybrid (Bangalore)</div>
+</div>
+
+<div class="entry">
+  <div>
+    <div><span class="title">Software Engineer (Python),</span> <a class="org" href="https://www.tnq.co.in/">TNQ Technologies<svg class="ext" viewBox="0 0 10 10"><path d="M4 1H1v8h8V6M6 1h3v3M9 1L4.5 5.5"/></svg></a></div>
+    <ul>
+      <li>Developed and maintained <b>REST API-based applications</b> using <b>Python</b>, integrating <b>Flask</b>, <b>RabbitMQ</b>, <b>Redis</b>, <b>SQL</b>, <b>Docker</b>, <b>Nginx</b>, and API documentation via <b>Swagger/OpenAPI</b>. (Smart Language)</li>
+      <li>Implemented queue-driven workflows and domain-specific automation, improving reliability and throughput using <b>asynchronous processing</b> and structured pipeline stages.</li>
+      <li>Delivered a phased extraction solution for complex documents Citation Project (Smart Citation With NER integration) : <b>HTML element extraction</b>, <b>pattern matching</b>, and automated <b>XML tag addition</b>, ensuring quality and consistency.</li>
+      <li>Contributed to ML implementation initiatives such as <b>NER integration</b>, focusing on operationalization and pipeline readiness; used <b>MLflow</b> for experiment tracking / MLOps concepts.</li>
+      <li><b>2nd Runner‑up (GENAI Hackathon):</b> Built an AI‑based smart configuration solution, recognized for practical implementation and impact.</li>
+    </ul>
+    <p class="tech"><b>Tech:</b> Python, Flask, REST APIs, RabbitMQ, Redis, SQL, Docker, Nginx, Swagger/OpenAPI, AJAX, JavaScript, Linux</p>
+  </div>
+  <div class="meta">01/02/2023 –<br>21/02/2025<br>Chennai</div>
+</div>
+
+<div class="entry">
+  <div>
+    <div><span class="title">Junior Software Programmer (Python),</span> <a class="org" href="https://www.genome.com/">Genome International India Pvt Ltd<svg class="ext" viewBox="0 0 10 10"><path d="M4 1H1v8h8V6M6 1h3v3M9 1L4.5 5.5"/></svg></a></div>
+    <ul>
+      <li>Built backend services and middleware using <b>Python (Flask)</b>; supported frontend requirements with <b>JavaScript</b>, and worked alongside legacy components (PHP).</li>
+      <li>Helped modernize architecture by moving existing services into <b>Flask-based REST middleware</b>, improving modularity and maintainability.</li>
+      <li>Worked on data manipulation and reporting using <b>Pandas</b>, created dynamic dashboards using <b>HTML/CSS</b> and <b>JavaScript charting (AMCharts)</b>.</li>
+      <li>Implemented web scraping pipelines using <b>BeautifulSoup</b> and <b>Selenium WebDriver</b> for gene cards and research articles, supporting curated dataset creation.</li>
+      <li>Applied <b>biocuration workflows</b> and assisted in <b>NLP-based entity detection</b>, contributing to biomedical dataset enrichment and quality improvements.</li>
+      <li>Supported deployments and automation via <b>AWS EC2</b>, <b>Linux</b>, and <b>Shell scripting</b>, assisting with production rollouts and operational scripts.</li>
+    </ul>
+    <p class="tech"><b>Tech:</b> Python, Flask, JavaScript, HTML/CSS, AMCharts, Pandas, BeautifulSoup, Selenium, AWS EC2, Linux, Shell scripting</p>
+    <p><b>Promoted from: Software Developer Intern (Python)</b><br>27/01/2021 – 31/05/2021</p>
+    <p>• Assisted in building backend utilities and automation scripts; contributed to scraping and data curation tasks under R&amp;D team guidance.</p>
+  </div>
+  <div class="meta">01/06/2021 –<br>31/01/2023<br>Chennai</div>
+</div>
+
+<h2>Education</h2>
+<div class="entry">
+  <div>
+    <div><span class="title">Bachelor of Engineering (B.E.), Mechanical Engineering,</span> <a class="org" href="https://annamalaiuniversity.ac.in/">Annamalai University<svg class="ext" viewBox="0 0 10 10"><path d="M4 1H1v8h8V6M6 1h3v3M9 1L4.5 5.5"/></svg></a></div>
+    <p>OGPA: 8.66/10 · First Class with Distinction</p>
+    <p>CAPSTONE PROJECT</p>
+    <p>Experimental Studies on Solar Still (Water Purification)</p>
+    <p>• Designed and executed experiments to optimize solar still efficiency for household water purification</p>
+  </div>
+  <div class="meta">2015 – 2019</div>
+</div>
+
+<h2>Skills</h2>
+<div class="skills">
+  <div><h3>Backend / API Engineering</h3>Python, REST APIs, Microservices, Flask, FastAPI, ORM (SQLAlchemy/ORM concepts), OpenAPI/Swagger, Postman</div>
+  <div><h3>Distributed Systems &amp; Async Processing</h3>Async processing, message-driven architecture, RabbitMQ, Redis, Apache NiFi (ExecuteScript), queue prioritization, throughput tuning, Redis caching, rate limiting</div>
+  <div><h3>Databases</h3>PostgreSQL, SQL, connection pooling (PgBouncer)</div>
+  <div><h3>Cloud / DevOps / Platform</h3>AWS (S3, EC2), Docker, Nginx, Linux/Ubuntu, Git/GitHub, CI/CD pipelines, observability/monitoring (Grafana)</div>
+  <div><h3>Performance &amp; Testing</h3>Performance engineering (CPU, memory, disk IOPS, DB throttling), load testing, profiling and bottleneck analysis</div>
+  <div><h3>Data Processing &amp; Automation</h3>XML, JSON, EDI transformations, Pandas, NumPy, Advanced Regex, OpenCV, OCR (Tesseract)</div>
+  <div><h3>Web / UI (Supporting)</h3>JavaScript, AJAX, jQuery, HTML, CSS, Bootstrap</div>
+  <div><h3>Scraping / Extraction</h3>BeautifulSoup, Selenium WebDriver</div>
+  <div><h3>Tools</h3>Visual Studio Code, Jupyter Notebook, JIRA, Windows OS, Linux OS</div>
+  <div><h3>Exposure</h3>MLflow, spaCy (NER), SciSpacy, Matplotlib, Seaborn, AMCharts, Boto3, Hugging Face Transformers, LangChain, SERRANT, NLTK</div>
+</div>
+
+<h2>Training/Courses</h2>
+<div class="courses">
+  <ul><li>The data science course by 365 careers</li></ul>
+  <ul><li>Python for data science and machine learning</li></ul>
+  <ul><li>The Complete SQL Boot camp</li></ul>
+</div>
+
+<div style="break-inside: avoid;">
+<h2>Projects</h2>
+<div class="proj">
+  <h3>Colorizer, <a class="org" href="https://github.com/dhananjayan-r/Colorizer"><i style="font-weight:400">https://github.com/dhananjayan-r/Colorizer</i></a></h3>
+  <ul>
+    <li>Built an interactive <b>image colorization</b> web app that converts grayscale images into plausible color outputs using an OpenCV-based processing pipeline.</li>
+    <li>Packaged the solution as a lightweight <b>Streamlit</b> application with a simple UI for image upload, processing, and preview.</li>
+    <li>Focused on <b>implementation and user-facing delivery</b> (app workflow, image handling, performance, and stability).</li>
+  </ul>
+  <p class="tech"><b>Tech:</b> Python, OpenCV, Streamlit</p>
+</div>
+</div>
+<div class="proj">
+  <h3>LinkedIn Scraper, <a href="https://github.com/dhananjayan-r/Linkedin_scarper"><i style="font-weight:400">https://github.com/dhananjayan-r/Linkedin_scarper</i></a></h3>
+  <ul>
+    <li>Developed a Python automation script to scrape LinkedIn job listings within a selected timeframe (e.g., yesterday / last month).</li>
+    <li>Extracted structured job details (job description, hiring manager name, company, and related fields) using <b>Selenium</b> + <b>BeautifulSoup</b>, and designed storage for persistence in a database.</li>
+    <li>Created a reusable scraping workflow with modular extraction logic to support evolving page structures and selectors.</li>
+  </ul>
+  <p class="tech"><b>Tech:</b> Python, Selenium WebDriver, BeautifulSoup</p>
+</div>
+<div class="proj">
+  <h3>Swagger API, <a href="https://github.com/dhananjayan-r/Swagger-open-api"><i style="font-weight:400">https://github.com/dhananjayan-r/Swagger-open-api</i></a></h3>
+  <ul>
+    <li>Built a <b>spec‑first REST API</b> where endpoints are defined in an <b>OpenAPI (YAML)</b> contract and become runnable with minimal boilerplate.</li>
+  </ul>
+  <p class="tech"><b>Tech:</b> Python, OpenAPI/Swagger (YAML), Connexion</p>
+</div>
+
+</body>
+</html>
