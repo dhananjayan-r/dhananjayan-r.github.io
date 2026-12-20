@@ -266,7 +266,7 @@ function fmtYMD({ years, months, days }) {
           start: new Date(2023, 1, 1), end: new Date(2025, 1, 21) },
         { type: 'job', company: 'EdgeVerve · Infosys', role: 'Member of Technical Staff - Product Engineering',
           start: new Date(2025, 2, 26), end: new Date(2026, 8, 21) },
-        { type: 'job', company: 'Droidal', role: 'Staff Engineer',
+        { type: 'job', company: 'Droidal', role: 'Staff Engineer - Team Lead, Custom Application & Voice AI',
           start: new Date(2026, 8, 23), end: null, current: true },
     ];
 
