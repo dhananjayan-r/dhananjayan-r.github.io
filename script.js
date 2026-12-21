@@ -134,7 +134,7 @@ const revealObserver = new IntersectionObserver(entries => {
     });
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.timeline-item, .project-card, .skill-block').forEach(el => {
+document.querySelectorAll('.timeline-item, .project-card, .skill-block, .reco-card').forEach(el => {
     revealObserver.observe(el);
 });
 
