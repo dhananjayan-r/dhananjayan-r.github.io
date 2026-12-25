@@ -1,20 +1,23 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-    --black:      #1d1d1f;
-    --gray:       #6e6e73;
-    --light-gray: #f5f5f7;
-    --border:     #d2d2d7;
-    --white:      #ffffff;
-    --accent:     #0071e3;
+    /* Dark theme: names kept from the light theme, values inverted */
+    --black:      #f5f5f7;                  /* primary text */
+    --gray:       #a1a1a6;                  /* secondary text */
+    --light-gray: rgba(255,255,255,0.04);   /* section / chip tint */
+    --border:     rgba(255,255,255,0.14);
+    --white:      rgba(18,18,24,0.88);      /* card surface */
+    --accent:     #2997ff;
+    --bg:         #000000;
     --font: -apple-system, 'SF Pro Display', 'SF Pro Text', 'Inter', BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    color-scheme: dark;
 }
 
 html { scroll-behavior: smooth; }
 
 body {
     font-family: var(--font);
-    background: var(--white);
+    background: var(--bg);
     color: var(--black);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -28,7 +31,6 @@ body {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    opacity: 0.55;
 }
 
 main, nav, footer { position: relative; z-index: 1; }
@@ -38,10 +40,10 @@ main, nav, footer { position: relative; z-index: 1; }
     position: fixed;
     top: 0; inset-inline: 0;
     z-index: 100;
-    background: rgba(255,255,255,0.82);
+    background: rgba(0,0,0,0.72);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-bottom: 1px solid rgba(0,0,0,0.07);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
     transition: background 0.3s;
 }
 
@@ -78,7 +80,7 @@ main, nav, footer { position: relative; z-index: 1; }
     border-radius: 980px; transition: background 0.2s;
     flex-shrink: 0;
 }
-.nav-cta:hover { background: #333; }
+.nav-cta:hover { background: #d2d2d7; }
 
 /* ── SHARED ── */
 .section-wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
@@ -115,19 +117,19 @@ main, nav, footer { position: relative; z-index: 1; }
 }
 .orb-1 {
     width: 420px; height: 420px;
-    background: radial-gradient(circle, rgba(0,113,227,0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(41,151,255,0.18) 0%, transparent 70%);
     top: -80px; left: -100px;
     animation-delay: 0s;
 }
 .orb-2 {
     width: 360px; height: 360px;
-    background: radial-gradient(circle, rgba(100,100,255,0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(120,100,255,0.14) 0%, transparent 70%);
     top: 40px; right: -80px;
     animation-delay: -3s;
 }
 .orb-3 {
     width: 280px; height: 280px;
-    background: radial-gradient(circle, rgba(0,200,180,0.07) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(0,200,180,0.10) 0%, transparent 70%);
     bottom: 0; left: 40%;
     animation-delay: -5s;
 }
@@ -201,7 +203,7 @@ main, nav, footer { position: relative; z-index: 1; }
     transition: background 0.2s, transform 0.2s;
     letter-spacing: -0.01em;
 }
-.btn-primary:hover { background: #333; transform: scale(1.02); }
+.btn-primary:hover { background: #d2d2d7; transform: scale(1.02); }
 
 .btn-ghost {
     display: inline-block; background: transparent;
@@ -380,7 +382,7 @@ main, nav, footer { position: relative; z-index: 1; }
     padding: 7px 12px;
     font-size: 11.5px;
     line-height: 1.5;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.09);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.5);
     pointer-events: none;
     width: max-content;
     max-width: min(280px, calc(100vw - 64px));
@@ -564,7 +566,7 @@ main, nav, footer { position: relative; z-index: 1; }
 .project-card.visible { opacity: 1; transform: translateY(0); }
 .project-card:hover {
     transform: translateY(-5px) scale(1.01);
-    box-shadow: 0 24px 64px rgba(0,0,0,0.09);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
 }
 
 .project-featured { grid-column: span 2; }
@@ -776,7 +778,7 @@ main, nav, footer { position: relative; z-index: 1; }
 .reco-card.visible { opacity: 1; transform: translateY(0); }
 .reco-card:hover {
     transform: translateY(-5px) scale(1.01);
-    box-shadow: 0 24px 64px rgba(0,0,0,0.09);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
 }
 
 .reco-featured { grid-column: span 2; }

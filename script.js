@@ -26,8 +26,10 @@
             ox:   0, oy: 0,   // will be set after placement
             vx:   (Math.random() - 0.5) * 0.4,
             vy:   (Math.random() - 0.5) * 0.4,
-            r:    Math.random() * 2 + 0.6,
-            alpha: Math.random() * 0.4 + 0.12,
+            r:    Math.pow(Math.random(), 2.2) * 1.8 + 0.4,   // mostly small, a few bright
+            alpha: Math.random() * 0.5 + 0.35,                // base brightness
+            tw:    Math.random() * 0.0025 + 0.0008,           // twinkle speed
+            ph:    Math.random() * Math.PI * 2,               // twinkle phase
         };
     }
 
@@ -46,7 +48,10 @@
     window.addEventListener('mouseleave', () => { mouse.x = -9999; mouse.y = -9999; });
     window.addEventListener('resize', resize);
 
-    function draw() {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function draw(t) {
+        t = t || 0;
         ctx.clearRect(0, 0, W, H);
 
         for (let i = 0; i < particles.length; i++) {
@@ -82,16 +87,28 @@
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(q.x, q.y);
-                    ctx.strokeStyle = `rgba(0,113,227,${0.10 * (1 - d / 140)})`;
+                    ctx.strokeStyle = `rgba(140,180,255,${0.07 * (1 - d / 140)})`;
                     ctx.lineWidth = 0.5;
                     ctx.stroke();
                 }
             }
 
-            // Dot
+            // Star: twinkles by easing brightness up and down
+            const tw = reduceMotion ? 1 : 0.55 + 0.45 * Math.sin(t * p.tw + p.ph);
+            const a  = p.alpha * tw;
+            if (p.r > 1.3) {
+                // soft glow halo for the brighter stars
+                const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+                g.addColorStop(0, `rgba(200,220,255,${a * 0.45})`);
+                g.addColorStop(1, 'rgba(200,220,255,0)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r * 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(29,29,31,${p.alpha})`;
+            ctx.fillStyle = `rgba(255,255,255,${a})`;
             ctx.fill();
         }
 
