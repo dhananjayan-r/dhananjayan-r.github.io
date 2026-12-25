@@ -37,6 +37,10 @@
   .proj { margin-bottom: 9pt; break-inside: avoid; }
   .proj .tech { padding-left: 10pt; }
   .tech { break-inside: avoid; }
+  .wp-list li { margin-bottom: 1.5pt; }
+  .wp-tech { color: #555; }
+  .wp-tech::before { content: "["; } .wp-tech::after { content: "]"; }
+  .proj-sub { font-size: 10pt; margin: 0 0 3pt; font-weight: 700; }
   .courses { grid-template-columns: repeat(2, 1fr); }
   .page-break { break-before: page; }
 </style>
@@ -170,11 +174,24 @@
 <div style="break-inside: avoid;">
 <h2>Projects</h2>
 <div class="proj">
+  <h3>Work Projects</h3>
+  <ul class="wp-list">
+    <li><b>Employee Attendance &amp; Payroll Portal</b> <i>(Droidal)</i> – real-time payroll API, time-zone-aware punches, SSO. <span class="wp-tech">Django, React, PostgreSQL</span></li>
+    <li><b>Payment Posting Application</b> <i>(Droidal)</i> – EDI 835 remittance, duplicate detection, PMS integration. <span class="wp-tech">Django, PostgreSQL, AWS RDS</span></li>
+    <li><b>AI Appointment-Scheduling Chatbot</b> <i>(Droidal)</i> – AI chatbot with Microsoft Teams scheduling and CRM lead capture. <span class="wp-tech">Flask, LLM, Graph API</span></li>
+    <li><b>Voice AI Agent</b> <i>(Droidal)</i> – automated reminder calls; leading solution design. <span class="wp-tech">Twilio, AI models</span></li>
+    <li><b>Cloud, DevOps &amp; Cost Optimisation</b> <i>(Droidal)</i> – CI/CD dev/prod deploys, CloudWatch + SNS alerts, RDS backups and daily dumps, CVE fixes. <span class="wp-tech">AWS, Docker, CI/CD</span></li>
+    <li><b>Logistics EDI – NiFi Performance Optimisation</b> <i>(EdgeVerve)</i> – ~2,600 TPM, custom Python processors, JSON rule engine. <span class="wp-tech">Apache NiFi, Python, Grafana</span></li>
+    <li><b>Smart Language</b> <i>(TNQ)</i> – AI-based language-quality score for every incoming manuscript. <span class="wp-tech">Flask, Connexion, RabbitMQ, SQS</span></li>
+    <li><b>Smart Citation (NER)</b> <i>(TNQ)</i> – reference detection and tagging to publisher XML. <span class="wp-tech">Python, NER, MLflow</span></li>
+    <li><b>Biomedical Data Curation &amp; Scraping Platform</b> <i>(Genome)</i> – Flask middleware, gene-card scraping, NLP entity detection. <span class="wp-tech">Flask, Selenium, NLP</span></li>
+  </ul>
+</div>
+<h3 class="proj-sub">Personal Projects</h3>
+<div class="proj">
   <h3>Colorizer, <a class="org" href="https://github.com/dhananjayan-r/Colorizer"><i style="font-weight:400">https://github.com/dhananjayan-r/Colorizer</i></a></h3>
   <ul>
-    <li>Built an interactive <b>image colorization</b> web app that converts grayscale images into plausible color outputs using an OpenCV-based processing pipeline.</li>
-    <li>Packaged the solution as a lightweight <b>Streamlit</b> application with a simple UI for image upload, processing, and preview.</li>
-    <li>Focused on <b>implementation and user-facing delivery</b> (app workflow, image handling, performance, and stability).</li>
+    <li>Interactive <b>image colorization</b> web app that turns grayscale images into plausible colour using an OpenCV deep-learning pipeline, packaged as a <b>Streamlit</b> app with upload, processing and preview.</li>
   </ul>
   <p class="tech"><b>Tech:</b> Python, OpenCV, Streamlit</p>
 </div>
@@ -182,9 +199,7 @@
 <div class="proj">
   <h3>LinkedIn Scraper, <a href="https://github.com/dhananjayan-r/Linkedin_scarper"><i style="font-weight:400">https://github.com/dhananjayan-r/Linkedin_scarper</i></a></h3>
   <ul>
-    <li>Developed a Python automation script to scrape LinkedIn job listings within a selected timeframe (e.g., yesterday / last month).</li>
-    <li>Extracted structured job details (job description, hiring manager name, company, and related fields) using <b>Selenium</b> + <b>BeautifulSoup</b>, and designed storage for persistence in a database.</li>
-    <li>Created a reusable scraping workflow with modular extraction logic to support evolving page structures and selectors.</li>
+    <li>Python automation that scrapes LinkedIn job listings for a chosen timeframe (description, hiring manager, company) with <b>Selenium</b> + <b>BeautifulSoup</b> and stores them in a database.</li>
   </ul>
   <p class="tech"><b>Tech:</b> Python, Selenium WebDriver, BeautifulSoup</p>
 </div>
