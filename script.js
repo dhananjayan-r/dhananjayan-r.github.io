@@ -35,56 +35,6 @@
 
     let particles = [];
 
-    // Small octagonal ring stations drifting and spinning in the background
-    const SAT_COUNT = 4;
-    let sats = [];
-    function makeSat() {
-        return {
-            x:    Math.random() * W,
-            y:    Math.random() * H,
-            vx:   (Math.random() - 0.5) * 0.12,
-            vy:   (Math.random() - 0.5) * 0.12,
-            size: Math.random() * 7 + 9,                       // ring radius 9–16px
-            rot:  Math.random() * Math.PI * 2,
-            spin: (Math.random() * 0.004 + 0.002) * (Math.random() < 0.5 ? -1 : 1),
-            tilt: Math.random() * 0.45 + 0.55,                 // squash to look angled
-        };
-    }
-
-    function drawSat(s, light) {
-        const ink = light ? '60,60,70' : '210,225,255';
-        ctx.save();
-        ctx.translate(s.x, s.y);
-        ctx.scale(1, s.tilt);
-        ctx.rotate(s.rot);
-        ctx.lineWidth = 0.8;
-        ctx.strokeStyle = `rgba(${ink},0.55)`;
-        ctx.fillStyle   = `rgba(${ink},0.7)`;
-        const r = s.size;
-        const pts = [];
-        for (let k = 0; k < 8; k++) {
-            const a = (k / 8) * Math.PI * 2;
-            pts.push([Math.cos(a) * r, Math.sin(a) * r]);
-        }
-        // ring
-        ctx.beginPath();
-        pts.forEach(([px, py], k) => k ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
-        ctx.closePath();
-        ctx.stroke();
-        // spokes (every other vertex) to the hub
-        ctx.beginPath();
-        for (let k = 0; k < 8; k += 2) { ctx.moveTo(0, 0); ctx.lineTo(pts[k][0], pts[k][1]); }
-        ctx.stroke();
-        // modules at each vertex
-        const m = Math.max(1.6, r * 0.16);
-        pts.forEach(([px, py]) => ctx.fillRect(px - m / 2, py - m / 2, m, m));
-        // hub
-        ctx.beginPath();
-        ctx.arc(0, 0, Math.max(1.4, r * 0.14), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-    }
-
     function init() {
         resize();
         particles = Array.from({ length: COUNT }, () => {
@@ -92,7 +42,6 @@
             p.ox = p.x; p.oy = p.y;
             return p;
         });
-        sats = Array.from({ length: SAT_COUNT }, makeSat);
     }
 
     window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
@@ -106,16 +55,6 @@
         ctx.clearRect(0, 0, W, H);
         const light = document.documentElement.getAttribute('data-theme') === 'light';
 
-        // Satellites sit behind the stars
-        for (const s of sats) {
-            if (!reduceMotion) {
-                s.x += s.vx; s.y += s.vy; s.rot += s.spin;
-                const pad = s.size * 2;
-                if (s.x < -pad) s.x = W + pad; else if (s.x > W + pad) s.x = -pad;
-                if (s.y < -pad) s.y = H + pad; else if (s.y > H + pad) s.y = -pad;
-            }
-            drawSat(s, light);
-        }
 
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
