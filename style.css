@@ -615,6 +615,40 @@ main, nav, footer { position: relative; z-index: 1; }
 
 .project-featured { grid-column: span 2; }
 
+.projects-subhead {
+    font-size: 13px; font-weight: 600;
+    color: var(--gray); letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 16px;
+}
+.projects-grid { margin-bottom: 0; }
+.work-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 48px;
+}
+.wp-card {
+    padding: 22px;
+    display: flex; flex-direction: column;
+}
+.wp-card:hover { transform: translateY(-3px); }
+.wp-company {
+    font-size: 11px; font-weight: 600;
+    color: var(--accent); letter-spacing: 0.04em;
+    text-transform: uppercase; margin-bottom: 8px;
+}
+.wp-card h3 {
+    font-size: 16px; font-weight: 600;
+    color: var(--black); letter-spacing: -0.01em;
+    margin-bottom: 8px; line-height: 1.3;
+}
+.wp-card p {
+    font-size: 13.5px; color: var(--gray);
+    line-height: 1.55; margin-bottom: 14px;
+}
+.wp-card .project-tags { margin-top: auto; }
+
 .project-card-inner {
     padding: 30px; display: flex;
     gap: 18px; align-items: flex-start;
@@ -773,6 +807,7 @@ main, nav, footer { position: relative; z-index: 1; }
 @media (max-width: 900px) {
     .projects-grid { grid-template-columns: 1fr; }
     .project-featured { grid-column: span 1; }
+    .work-projects-grid { grid-template-columns: repeat(2, 1fr); }
     .skills-grid { grid-template-columns: repeat(2, 1fr); }
     .skill-block:nth-child(3n) { border-right: 1px solid var(--border); }
     .skill-block:nth-child(2n) { border-right: none; }
@@ -794,6 +829,7 @@ main, nav, footer { position: relative; z-index: 1; }
     .skill-block { border-right: none !important; }
     .stats-row { flex-wrap: wrap; }
     .stat { flex: 1 1 45%; }
+    .work-projects-grid { grid-template-columns: 1fr; }
 }
 
 /* ============ RECOMMENDATIONS ============ */
