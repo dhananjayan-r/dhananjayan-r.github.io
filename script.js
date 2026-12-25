@@ -35,6 +35,56 @@
 
     let particles = [];
 
+    // Small octagonal ring stations drifting and spinning in the background
+    const SAT_COUNT = 4;
+    let sats = [];
+    function makeSat() {
+        return {
+            x:    Math.random() * W,
+            y:    Math.random() * H,
+            vx:   (Math.random() - 0.5) * 0.12,
+            vy:   (Math.random() - 0.5) * 0.12,
+            size: Math.random() * 7 + 9,                       // ring radius 9–16px
+            rot:  Math.random() * Math.PI * 2,
+            spin: (Math.random() * 0.004 + 0.002) * (Math.random() < 0.5 ? -1 : 1),
+            tilt: Math.random() * 0.45 + 0.55,                 // squash to look angled
+        };
+    }
+
+    function drawSat(s, light) {
+        const ink = light ? '60,60,70' : '210,225,255';
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.scale(1, s.tilt);
+        ctx.rotate(s.rot);
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = `rgba(${ink},0.55)`;
+        ctx.fillStyle   = `rgba(${ink},0.7)`;
+        const r = s.size;
+        const pts = [];
+        for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2;
+            pts.push([Math.cos(a) * r, Math.sin(a) * r]);
+        }
+        // ring
+        ctx.beginPath();
+        pts.forEach(([px, py], k) => k ? ctx.lineTo(px, py) : ctx.moveTo(px, py));
+        ctx.closePath();
+        ctx.stroke();
+        // spokes (every other vertex) to the hub
+        ctx.beginPath();
+        for (let k = 0; k < 8; k += 2) { ctx.moveTo(0, 0); ctx.lineTo(pts[k][0], pts[k][1]); }
+        ctx.stroke();
+        // modules at each vertex
+        const m = Math.max(1.6, r * 0.16);
+        pts.forEach(([px, py]) => ctx.fillRect(px - m / 2, py - m / 2, m, m));
+        // hub
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.max(1.4, r * 0.14), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    }
+
     function init() {
         resize();
         particles = Array.from({ length: COUNT }, () => {
@@ -42,6 +92,7 @@
             p.ox = p.x; p.oy = p.y;
             return p;
         });
+        sats = Array.from({ length: SAT_COUNT }, makeSat);
     }
 
     window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
@@ -53,6 +104,18 @@
     function draw(t) {
         t = t || 0;
         ctx.clearRect(0, 0, W, H);
+        const light = document.documentElement.getAttribute('data-theme') === 'light';
+
+        // Satellites sit behind the stars
+        for (const s of sats) {
+            if (!reduceMotion) {
+                s.x += s.vx; s.y += s.vy; s.rot += s.spin;
+                const pad = s.size * 2;
+                if (s.x < -pad) s.x = W + pad; else if (s.x > W + pad) s.x = -pad;
+                if (s.y < -pad) s.y = H + pad; else if (s.y > H + pad) s.y = -pad;
+            }
+            drawSat(s, light);
+        }
 
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
@@ -87,7 +150,9 @@
                     ctx.beginPath();
                     ctx.moveTo(p.x, p.y);
                     ctx.lineTo(q.x, q.y);
-                    ctx.strokeStyle = `rgba(140,180,255,${0.07 * (1 - d / 140)})`;
+                    ctx.strokeStyle = light
+                        ? `rgba(0,113,227,${0.10 * (1 - d / 140)})`
+                        : `rgba(140,180,255,${0.07 * (1 - d / 140)})`;
                     ctx.lineWidth = 0.5;
                     ctx.stroke();
                 }
@@ -96,7 +161,7 @@
             // Star: twinkles by easing brightness up and down
             const tw = reduceMotion ? 1 : 0.55 + 0.45 * Math.sin(t * p.tw + p.ph);
             const a  = p.alpha * tw;
-            if (p.r > 1.3) {
+            if (!light && p.r > 1.3) {
                 // soft glow halo for the brighter stars
                 const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
                 g.addColorStop(0, `rgba(200,220,255,${a * 0.45})`);
@@ -108,7 +173,7 @@
             }
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255,255,255,${a})`;
+            ctx.fillStyle = light ? `rgba(29,29,31,${a})` : `rgba(255,255,255,${a})`;
             ctx.fill();
         }
 
@@ -135,10 +200,28 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
 // ── NAVBAR SCROLL ──
 const navbar = document.querySelector('.navbar');
 window.addEventListener('scroll', () => {
-    navbar.style.background = window.scrollY > 40
-        ? 'rgba(255,255,255,0.96)'
-        : 'rgba(255,255,255,0.82)';
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
 });
+
+
+// ── THEME TOGGLE (dark default, light optional) ──
+(function () {
+    const btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
+    const root = document.documentElement;
+    const sync = () => {
+        const light = root.getAttribute('data-theme') === 'light';
+        btn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    };
+    btn.addEventListener('click', () => {
+        const light = root.getAttribute('data-theme') !== 'light';
+        if (light) root.setAttribute('data-theme', 'light');
+        else root.removeAttribute('data-theme');
+        try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+        sync();
+    });
+    sync();
+})();
 
 
 // ── SCROLL REVEAL ──
