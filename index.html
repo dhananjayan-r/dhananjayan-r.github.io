@@ -21,7 +21,7 @@
             try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
         })();
     </script>
-    <link rel="stylesheet" href="style.css?v=20261226b">
+    <link rel="stylesheet" href="style.css?v=20261226c">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -474,6 +474,11 @@
                             <span class="cert-id">UC-d2f4d403</span>
                             <span class="cert-arrow">↗</span>
                         </a>
+                        <div class="cert-item cert-static">
+                            <span class="cert-icon">🏅</span>
+                            <span>Data Analytics Virtual Internship - General Electric (GE Aviation)</span>
+                            <span class="cert-id">Sep 2020</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -486,7 +491,8 @@
                 <h2 class="section-title">What colleagues say.</h2>
                 <p class="recos-sub">All 10, unedited, from LinkedIn. <a href="https://www.linkedin.com/in/dhananjayan-r-1b91b1148/details/recommendations/" target="_blank" rel="noopener">View them on LinkedIn &#8599;</a></p>
 
-                <div class="recos-grid">
+                <div class="recos-slider">
+                <div class="recos-grid" tabindex="0" aria-label="Recommendations, scroll sideways for more">
                     <figure class="reco-card">
                         <blockquote>Dhanajayan brings strong experience in iPaaS platforms, performance analysis and optimization, and technical enablement. I&rsquo;ve always valued his ability to get into the technical details while staying focused on practical outcomes. He is dependable, collaborative, and a great person to work with.</blockquote>
                         <figcaption>
@@ -577,6 +583,12 @@
                         </figcaption>
                     </figure>
                 </div>
+                <div class="recos-nav">
+                    <button class="recos-arrow recos-prev" type="button" aria-label="Previous recommendations">&#8592;</button>
+                    <div class="recos-dots" role="tablist" aria-label="Recommendation pages"></div>
+                    <button class="recos-arrow recos-next" type="button" aria-label="Next recommendations">&#8594;</button>
+                </div>
+                </div>
             </div>
         </section>
 
@@ -618,6 +630,6 @@
         <p>© 2026 Dhananjayan R · Built with intention.</p>
     </footer>
 
-    <script src="script.js?v=20261226b"></script>
+    <script src="script.js?v=20261226c"></script>
 </body>
 </html>

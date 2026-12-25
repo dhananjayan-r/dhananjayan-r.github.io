@@ -173,9 +173,85 @@ const revealObserver = new IntersectionObserver(entries => {
     });
 }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
 
-document.querySelectorAll('.timeline-item, .project-card, .skill-block, .reco-card').forEach(el => {
+document.querySelectorAll('.timeline-item, .project-card, .skill-block').forEach(el => {
     revealObserver.observe(el);
 });
+
+
+// ── RECOMMENDATIONS SLIDER ──
+(function () {
+    const track = document.querySelector('.recos-grid');
+    if (!track) return;
+    const cards = [...track.querySelectorAll('.reco-card')];
+    const dotsWrap = document.querySelector('.recos-dots');
+    const prev = document.querySelector('.recos-prev');
+    const next = document.querySelector('.recos-next');
+
+    // "Read more" only on quotes that are actually cut off
+    cards.forEach(card => {
+        const q = card.querySelector('blockquote');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'reco-more';
+        btn.textContent = 'Read more';
+        btn.addEventListener('click', () => {
+            const open = card.classList.toggle('expanded');
+            btn.textContent = open ? 'Show less' : 'Read more';
+        });
+        q.after(btn);
+    });
+    function markTruncated() {
+        cards.forEach(card => {
+            if (card.classList.contains('expanded')) return;
+            const q = card.querySelector('blockquote');
+            card.querySelector('.reco-more').hidden = q.scrollHeight <= q.clientHeight + 2;
+        });
+    }
+
+    let pages = 1;
+    const perView = () => Math.max(1, Math.round(track.clientWidth / cards[0].getBoundingClientRect().width));
+    function pageOf() {
+        const max = track.scrollWidth - track.clientWidth;
+        if (max <= 0) return 0;
+        return Math.round((track.scrollLeft / max) * (pages - 1));
+    }
+    function goTo(i) {
+        const target = cards[Math.min(cards.length - 1, i * perView())];
+        track.scrollTo({ left: target.offsetLeft - track.offsetLeft - 2 });
+    }
+    function update() {
+        const cur = pageOf();
+        [...dotsWrap.children].forEach((d, i) => d.setAttribute('aria-selected', i === cur ? 'true' : 'false'));
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    }
+    function build() {
+        pages = Math.ceil(cards.length / perView());
+        dotsWrap.innerHTML = '';
+        for (let i = 0; i < pages; i++) {
+            const d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'recos-dot';
+            d.setAttribute('role', 'tab');
+            d.setAttribute('aria-label', `Page ${i + 1} of ${pages}`);
+            d.addEventListener('click', () => goTo(i));
+            dotsWrap.appendChild(d);
+        }
+        markTruncated();
+        update();
+    }
+
+    prev.addEventListener('click', () => goTo(Math.max(0, pageOf() - 1)));
+    next.addEventListener('click', () => goTo(Math.min(pages - 1, pageOf() + 1)));
+    track.addEventListener('scroll', update, { passive: true });
+    track.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); prev.click(); }
+    });
+    window.addEventListener('resize', build);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(markTruncated);
+    build();
+})();
 
 
 // ── COUNTER ANIMATION ──
