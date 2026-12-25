@@ -36,6 +36,8 @@
   .courses ul { padding-left: 0; }
   .proj { margin-bottom: 9pt; break-inside: avoid; }
   .proj .tech { padding-left: 10pt; }
+  .tech { break-inside: avoid; }
+  .courses { grid-template-columns: repeat(2, 1fr); }
   .page-break { break-before: page; }
 </style>
 </head>
@@ -64,15 +66,17 @@
     <div><span class="title">Staff Engineer – Team Lead, Custom Application &amp; Voice AI,</span> <a class="org" href="https://droidal.ai/">Droidal Pvt Ltd<svg class="ext" viewBox="0 0 10 10"><path d="M4 1H1v8h8V6M6 1h3v3M9 1L4.5 5.5"/></svg></a></div>
     <ul>
       <li><b>Architecture lead</b> for AI‑enabled apps for US healthcare (workforce, payroll, revenue cycle, analytics, conversational AI); building <b>agentic AI</b> solutions for <b>revenue cycle</b>.</li>
-      <li>Leading <b>Voice AI</b> solution design; moving app AI features onto the company’s <b>agentic AI platform</b>.</li>
-      <li>Revamped attendance &amp; payroll portal: <b>real‑time payroll API</b> integration, time‑zone‑aware punches, <b>SSO</b>.</li>
-      <li>Designed payment‑posting workflows: <b>EDI 835</b> remittance processing, duplicate detection, PMS integration, consolidated posting.</li>
-      <li>Built an <b>AI chatbot</b> with Microsoft Teams scheduling (<b>Graph API</b>) and CRM lead capture, replacing a third‑party scheduling tool.</li>
+      <li>Leading <b>Voice AI</b> agent design (<b>Twilio</b> + AI models) for automated reminder calls.</li>
+      <li>Revamped the employee attendance &amp; payroll portal (<b>Django</b>, <b>React</b>, PostgreSQL): <b>real‑time payroll API</b> integration, time‑zone‑aware punches, <b>SSO</b>.</li>
+      <li>Built the payment‑posting application (<b>Django</b>, PostgreSQL on <b>AWS RDS</b>): <b>EDI 835</b> remittance processing, duplicate detection, PMS integration, consolidated posting.</li>
+      <li>Built an <b>AI appointment‑scheduling chatbot</b> (<b>Flask</b>) with Microsoft Teams scheduling (<b>Graph API</b>) and CRM lead capture, replacing a third‑party scheduling tool.</li>
       <li>Set up <b>engineering governance</b>: design reviews, release sign‑off, incident RCAs, <b>SOC 2 / ISO</b> audit readiness.</li>
-      <li>Hardened security &amp; reliability: SSL tracking across all apps, <b>zero‑downtime CVE mitigation</b>, server monitoring and alerts.</li>
+      <li><b>CI/CD runners</b> for automated dev/prod deploys; <b>Dockerised</b> all apps; thread/process planning with <b>cost optimisation</b>.</li>
+      <li>AWS ops: SSH via load balancer, <b>CloudWatch</b> alarms + <b>SNS</b>, <b>RDS</b> backups and daily dumps with alerts, cutting cost.</li>
+      <li>Security: <b>pip‑audit</b>, <b>zero‑downtime CVE</b> remediation, SSL tracking across all apps.</li>
       <li>Led a developer team through multiple <b>production releases</b>, with daily/weekly reporting to leadership.</li>
     </ul>
-    <p class="tech"><b>Tech:</b> Python, Flask, LLM integration, Agentic AI, Microsoft Graph, SSO, ADP &amp; Zoho APIs, EDI 835, AWS, Docker, Nginx, Linux, CI/CD</p>
+    <p class="tech"><b>Tech:</b> Python, Django, Flask, React, PostgreSQL, LLM integration, Agentic AI, Twilio, Microsoft Graph, SSO, ADP &amp; Zoho APIs, EDI 835, AWS (EC2, RDS, ELB, CloudWatch, SNS), Docker, Nginx, Linux, CI/CD</p>
   </div>
   <div class="meta">23/09/2026 – Present<br>Chennai</div>
 </div>
@@ -98,13 +102,13 @@
   <div>
     <div><span class="title">Software Engineer (Python),</span> <a class="org" href="https://www.tnq.co.in/">TNQ Technologies<svg class="ext" viewBox="0 0 10 10"><path d="M4 1H1v8h8V6M6 1h3v3M9 1L4.5 5.5"/></svg></a></div>
     <ul>
-      <li>Developed and maintained <b>REST API-based applications</b> using <b>Python</b>, integrating <b>Flask</b>, <b>RabbitMQ</b>, <b>Redis</b>, <b>SQL</b>, <b>Docker</b>, <b>Nginx</b>, and API documentation via <b>Swagger/OpenAPI</b>. (Smart Language)</li>
+      <li><b>Smart Language:</b> spec‑first <b>Flask</b> + <b>Swagger/Connexion</b> service scoring the language quality of every incoming manuscript through an external AI API (Trinka AI); <b>RabbitMQ</b>/<b>SQS</b> queue polling with <b>multiprocessing</b> workers, PostgreSQL, Docker, Nginx.</li>
       <li>Implemented queue-driven workflows and domain-specific automation, improving reliability and throughput using <b>asynchronous processing</b> and structured pipeline stages.</li>
-      <li>Delivered a phased extraction solution for complex documents Citation Project (Smart Citation With NER integration) : <b>HTML element extraction</b>, <b>pattern matching</b>, and automated <b>XML tag addition</b>, ensuring quality and consistency.</li>
+      <li><b>Smart Citation (NER):</b> phased extraction that detects and tags manuscript references for publisher XML: <b>HTML element extraction</b>, <b>pattern matching</b>, and automated <b>XML tag addition</b>, ensuring quality and consistency.</li>
       <li>Contributed to ML implementation initiatives such as <b>NER integration</b>, focusing on operationalization and pipeline readiness; used <b>MLflow</b> for experiment tracking / MLOps concepts.</li>
       <li><b>2nd Runner‑up (GENAI Hackathon):</b> Built an AI‑based smart configuration solution, recognized for practical implementation and impact.</li>
     </ul>
-    <p class="tech"><b>Tech:</b> Python, Flask, REST APIs, RabbitMQ, Redis, SQL, Docker, Nginx, Swagger/OpenAPI, AJAX, JavaScript, Linux</p>
+    <p class="tech"><b>Tech:</b> Python, Flask, Connexion, REST APIs, RabbitMQ, AWS SQS, Redis, PostgreSQL, Docker, Nginx, Swagger/OpenAPI, MLflow, AJAX, JavaScript, Linux</p>
   </div>
   <div class="meta">01/02/2023 –<br>21/02/2025<br>Chennai</div>
 </div>
@@ -141,23 +145,26 @@
 
 <h2>Skills</h2>
 <div class="skills">
-  <div><h3>Backend / API Engineering</h3>Python, REST APIs, Microservices, Flask, FastAPI, ORM (SQLAlchemy/ORM concepts), OpenAPI/Swagger, Postman</div>
+  <div><h3>Backend / API Engineering</h3>Python, REST APIs, Microservices, Django, Flask, FastAPI, Connexion, ORM (SQLAlchemy/ORM concepts), OpenAPI/Swagger, Postman</div>
   <div><h3>Distributed Systems &amp; Async Processing</h3>Async processing, message-driven architecture, RabbitMQ, Redis, Apache NiFi (ExecuteScript), queue prioritization, throughput tuning, Redis caching, rate limiting</div>
   <div><h3>Databases</h3>PostgreSQL, SQL, connection pooling (PgBouncer)</div>
-  <div><h3>Cloud / DevOps / Platform</h3>AWS (S3, EC2), Docker, Nginx, Linux/Ubuntu, Git/GitHub, CI/CD pipelines, observability/monitoring (Grafana)</div>
+  <div><h3>Cloud / DevOps / Platform</h3>AWS (S3, EC2, RDS, ELB, SQS, CloudWatch, SNS), Docker, Nginx, Linux/Ubuntu, Git/GitHub, CI/CD runners, Grafana, pip-audit</div>
   <div><h3>Performance &amp; Testing</h3>Performance engineering (CPU, memory, disk IOPS, DB throttling), load testing, profiling and bottleneck analysis</div>
   <div><h3>Data Processing &amp; Automation</h3>XML, JSON, EDI transformations, Pandas, NumPy, Advanced Regex, OpenCV, OCR (Tesseract)</div>
-  <div><h3>Web / UI (Supporting)</h3>JavaScript, AJAX, jQuery, HTML, CSS, Bootstrap</div>
+  <div><h3>Web / UI (Supporting)</h3>React, JavaScript, AJAX, jQuery, HTML, CSS, Bootstrap</div>
   <div><h3>Scraping / Extraction</h3>BeautifulSoup, Selenium WebDriver</div>
   <div><h3>Tools</h3>Visual Studio Code, Jupyter Notebook, JIRA, Windows OS, Linux OS</div>
   <div><h3>Exposure</h3>MLflow, spaCy (NER), SciSpacy, Matplotlib, Seaborn, AMCharts, Boto3, Hugging Face Transformers, LangChain, SERRANT, NLTK</div>
 </div>
 
+<div style="break-inside: avoid;">
 <h2>Training/Courses</h2>
 <div class="courses">
   <ul><li>The data science course by 365 careers</li></ul>
   <ul><li>Python for data science and machine learning</li></ul>
   <ul><li>The Complete SQL Boot camp</li></ul>
+  <ul><li>GE Data Analytics Virtual Internship (Sep 2020)</li></ul>
+</div>
 </div>
 
 <div style="break-inside: avoid;">
@@ -187,6 +194,20 @@
     <li>Built a <b>spec‑first REST API</b> where endpoints are defined in an <b>OpenAPI (YAML)</b> contract and become runnable with minimal boilerplate.</li>
   </ul>
   <p class="tech"><b>Tech:</b> Python, OpenAPI/Swagger (YAML), Connexion</p>
+</div>
+<div class="proj">
+  <h3>FastAPI Cost-Monitoring System, <a href="https://github.com/dhananjayan-r/FLAT_world_api"><i style="font-weight:400">https://github.com/dhananjayan-r/FLAT_world_api</i></a></h3>
+  <ul>
+    <li>Built a <b>FastAPI</b> cost-monitoring API with a web UI, database layer and external API clients, containerised with <b>Docker</b> / docker-compose.</li>
+  </ul>
+  <p class="tech"><b>Tech:</b> Python, FastAPI, SQL database, Docker, docker-compose</p>
+</div>
+<div class="proj">
+  <h3>Flask API + EDA Toolkit, <a href="https://github.com/dhananjayan-r/TNQ-API_TASK"><i style="font-weight:400">https://github.com/dhananjayan-r/TNQ-API_TASK</i></a></h3>
+  <ul>
+    <li>Flask API template with built-in <b>exploratory data analysis</b> endpoints: statistical summaries and visualisations for rapid prototyping.</li>
+  </ul>
+  <p class="tech"><b>Tech:</b> Python, Flask, Pandas</p>
 </div>
 
 </body>

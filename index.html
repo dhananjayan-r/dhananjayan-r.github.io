@@ -21,7 +21,7 @@
             try { if (localStorage.getItem('theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
         })();
     </script>
-    <link rel="stylesheet" href="style.css?v=20261226c">
+    <link rel="stylesheet" href="style.css?v=20261226d">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -319,6 +319,65 @@
                 <p class="section-label">Projects</p>
                 <h2 class="section-title">Things I've built.</h2>
 
+                <h3 class="projects-subhead">At work</h3>
+                <div class="work-projects-grid">
+                    <div class="project-card wp-card">
+                        <span class="wp-company">Droidal</span>
+                        <h3>Employee Attendance &amp; Payroll Portal</h3>
+                        <p>Revamped employee portal with real-time payroll API integration, time-zone-aware punches and SSO.</p>
+                        <div class="project-tags"><span>Django</span><span>React</span><span>PostgreSQL</span><span>SSO</span></div>
+                    </div>
+                    <div class="project-card wp-card">
+                        <span class="wp-company">Droidal</span>
+                        <h3>Payment Posting Application</h3>
+                        <p>US healthcare revenue-cycle payment posting: EDI 835 remittance, duplicate detection, PMS integration.</p>
+                        <div class="project-tags"><span>Django</span><span>PostgreSQL</span><span>AWS RDS</span><span>EDI 835</span></div>
+                    </div>
+                    <div class="project-card wp-card">
+                        <span class="wp-company">Droidal</span>
+                        <h3>AI Appointment-Scheduling Chatbot</h3>
+                        <p>Company chatbot with AI integration, Microsoft Teams scheduling and CRM lead capture.</p>
+                        <div class="project-tags"><span>Flask</span><span>LLM</span><span>Graph API</span><span>CRM</span></div>
+                    </div>
+                    <div class="project-card wp-card">
+                        <span class="wp-company">Droidal</span>
+                        <h3>Voice AI Agent</h3>
+                        <p>Voice agent for automated reminder calls. Leading the solution design.</p>
+                        <div class="project-tags"><span>Twilio</span><span>AI Models</span><span>Voice AI</span></div>
+                    </div>
+                    <div class="project-card wp-card">
+                        <span class="wp-company">Droidal</span>
+                        <h3>Cloud, DevOps &amp; Cost Optimisation</h3>
+                        <p>CI/CD runners for dev/prod, Dockerised apps, CloudWatch + SNS alerts, RDS backups and daily dumps that cut cost, pip-audit and CVE fixes.</p>
+                        <div class="project-tags"><span>AWS</span><span>CI/CD</span><span>Docker</span><span>CloudWatch</span><span>SNS</span></div>
+                    </div>
+                    <div class="project-card wp-card">
+                        <span class="wp-company">EdgeVerve (Infosys)</span>
+                        <h3>Logistics EDI – NiFi Performance Optimisation</h3>
+                        <p>Scaled logistics EDI pipelines to ~2,600 TPM with custom Python processors, a JSON rule engine and Grafana observability.</p>
+                        <div class="project-tags"><span>Apache NiFi</span><span>Python</span><span>EDI</span><span>Grafana</span></div>
+                    </div>
+                    <div class="project-card wp-card">
+                        <span class="wp-company">TNQ Technologies</span>
+                        <h3>Smart Language</h3>
+                        <p>Scores the language quality of every incoming manuscript through an external AI API, with queue polling and multiprocessing workers.</p>
+                        <div class="project-tags"><span>Flask</span><span>Connexion</span><span>RabbitMQ</span><span>SQS</span><span>PostgreSQL</span></div>
+                    </div>
+                    <div class="project-card wp-card">
+                        <span class="wp-company">TNQ Technologies</span>
+                        <h3>Smart Citation (NER)</h3>
+                        <p>Detects and tags manuscript references and converts them to publisher XML with NER and pattern matching.</p>
+                        <div class="project-tags"><span>Python</span><span>NER</span><span>MLflow</span><span>XML</span></div>
+                    </div>
+                    <div class="project-card wp-card">
+                        <span class="wp-company">Genome International</span>
+                        <h3>Biomedical Data Curation &amp; Scraping Platform</h3>
+                        <p>Flask REST middleware, gene-card and research-article scraping, NLP entity detection and AMCharts dashboards.</p>
+                        <div class="project-tags"><span>Flask</span><span>Selenium</span><span>BeautifulSoup</span><span>NLP</span><span>AWS EC2</span></div>
+                    </div>
+                </div>
+
+                <h3 class="projects-subhead">Personal &amp; open source</h3>
                 <div class="projects-grid">
                     <a href="https://github.com/dhananjayan-r/Colorizer" target="_blank" class="project-card project-featured">
                         <div class="project-card-inner">
@@ -370,6 +429,20 @@
                                 <p>Flask API template integrated with Exploratory Data Analysis utilities. Enables rapid prototyping of data-driven endpoints with built-in statistical summaries and visualizations.</p>
                                 <div class="project-tags">
                                     <span>Flask</span><span>Python</span><span>Pandas</span><span>EDA</span>
+                                </div>
+                            </div>
+                            <span class="project-arrow">↗</span>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/dhananjayan-r/FLAT_world_api" target="_blank" class="project-card">
+                        <div class="project-card-inner">
+                            <div class="project-icon">💰</div>
+                            <div class="project-info">
+                                <h3>FastAPI Cost-Monitoring System</h3>
+                                <p>Cost-monitoring API with a web UI, database layer and external API clients, containerised with Docker and docker-compose.</p>
+                                <div class="project-tags">
+                                    <span>FastAPI</span><span>Python</span><span>Docker</span><span>SQL</span>
                                 </div>
                             </div>
                             <span class="project-arrow">↗</span>
@@ -630,6 +703,6 @@
         <p>© 2026 Dhananjayan R · Built with intention.</p>
     </footer>
 
-    <script src="script.js?v=20261226c"></script>
+    <script src="script.js?v=20261226d"></script>
 </body>
 </html>
